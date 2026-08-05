@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #0a0a0a;
+  --color-ink-soft: #121212;
+  --color-charcoal: #1a1a1a;
+  --color-charcoal-light: #242424;
+  --color-cream: #f4f1ea;
+  --color-cream-dim: #cfc9ba;
+  --color-gold: #c9a24b;
+  --color-gold-light: #e4c876;
+  --color-gold-dark: #9c7a2f;
+  --color-copper: #b8763f;
+
+  --font-display: var(--font-playfair);
+  --font-sans: var(--font-inter);
+  --font-eyebrow: var(--font-oswald);
+
+  --animate-fade-up: fade-up 0.8s ease forwards;
+  --animate-marquee: marquee 32s linear infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+html {
+  background: var(--color-ink);
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-cream);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold-dark);
+  border-radius: 999px;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(120deg, #9c7a2f 0%, #e4c876 45%, #c9a24b 65%, #9c7a2f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.eyebrow {
+  font-family: var(--font-eyebrow);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+}
+
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
